@@ -1,0 +1,10 @@
+commands:
+  says:
+    description: 名人名言
+    options:
+      local: 只显示或投稿本群组的内部名言
+    messages:
+      empty: 未找到符合条件的名言。
+      show: "[#{id}]「{content}」\n　　—— {author}"
+      disallowed-element: 不支持的内容。
+      created: "成功投稿名言 #{id}。"

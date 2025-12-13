@@ -1,7 +1,7 @@
 {
   "name": "@dgck81lnn/koishi-plugin-says",
   "description": "Yet another driftbottle-like plugin but it's called Says somehow",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [
@@ -15,6 +15,15 @@
     "plugin"
   ],
   "peerDependencies": {
-    "koishi": "^4.17.1"
+    "koishi": "^4.17.0"
+  },
+  "devDependencies": {
+    "@koishijs/assets": "^1.1.2",
+    "@koishijs/plugin-mock": "^2.6.6",
+    "@minatojs/driver-memory": "^3.6.0",
+    "koishi": "^4.18.7"
+  },
+  "dependencies": {
+    "fastest-levenshtein": "^1.0.16"
   }
 }

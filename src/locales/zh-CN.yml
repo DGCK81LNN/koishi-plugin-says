@@ -1,10 +1,72 @@
 commands:
   says:
     description: 名人名言
+
     options:
-      local: 只显示或投稿本群组的内部名言
+      local: 群组内部名言
+      global: 全局名言（默认）
+      anonymous: 匿名投稿
+      anonymous.false: 取消匿名
+
+      show: 显示指定序号的名言
+      delete: 删除指定序号的名言
+      edit: 修改指定序号的名言
+
+    examples: |
+      投稿全局名言：says 内容
+      投稿群组内部名言：says -l 内容
+      匿名投稿全局名言：says -a 内容
+      随机显示名言：says
+      随机显示全局名言：says -g
+      随机显示群组内部名言：says -l
+      显示指定的名言：says -s 123
+      删除指定的名言：says -d 123
+      将名言改为群组内部名言：says -e 123 -l
+      将名言改为全局名言：says -e 123 -g
+      将名言改为匿名：says -e 123 -a
+      将名言取消匿名：says -e 123 -A
+      编辑名言内容：says -e 123 内容
+
     messages:
-      empty: 未找到符合条件的名言。
-      show: "[#{id}]「{content}」\n　　—— {author}"
-      disallowed-element: 不支持的内容。
-      created: "成功投稿名言 #{id}。"
+      created: "成功投稿 {author} 的名言 #{id}。"
+      created-anonymous: "成功投稿匿名名言 #{id}。"
+      disallowed-element: "不支持的内容。"
+      too-long: "内容过长。"
+      duplicate-content: "投稿失败，因为相同的名言已存在。"
+
+      show: "[#{id}]「{content}」\n    —— {author}"
+      show-anonymous: "[#{id}]「{content}」"
+      no-record: "当前没有任何名言。"
+      no-match: "未找到符合条件的名言。"
+      disallowed-global: "本群组不允许随机显示全局名言。"
+      not-found: "名言 #{id} 不存在。"
+
+      deleted: "成功删除名言 #{id}。"
+      disallowed-delete: "您不是这条名言的作者或投稿者，无权删除。"
+      confirm-delete: "确定删除名言 #{id} 吗？"
+
+      edited-visibility: "名言 #{id} 的可见性已更改。"
+      disallowed-edit: "您不是这条名言的作者或投稿者，无权修改。"
+      confirm-anonymize: "确定将名言 #{id} 设为匿名吗？您无权撤销此操作。"
+
+      edited: "成功编辑名言 #{id}；该名言已被编辑过 {editCount} 次，剩余 {editChances - editCount} 次编辑机会。"
+      edit-chances-exhausted: "名言 #{id} 的编辑次数已用尽，无法再次编辑。"
+      confirm-transfer: "名言 #{id} 的署名将变为您自己，确定要这样做吗？"
+      edit-change-too-significant: "内容改动过大，编辑失败；请考虑重新投稿一条名言。"
+
+      confirm-prompt: "{0}发送 Y 以确认。"
+      cancelled: "操作已取消。"
+
+      not-in-guild: "当前不在群组环境中。"
+
+  says-hideexternal:
+    description: 设置是否禁止显示来自其他群组的名言
+    messages:
+      enabled: "已禁止显示来自其他群组的名言。"
+      disabled: "已允许显示来自其他群组的名言。"
+      true: "当前禁止显示来自其他群组的名言。"
+      false: "当前允许显示来自其他群组的名言。"
+
+lnnbot:
+  general:
+    options-conflict: 选项冲突，请检查。

@@ -1,4 +1,4 @@
-import { Context, Logger } from "koishi"
+import { Context, h, Logger } from "koishi"
 import * as says from "../src"
 import memory from "@minatojs/driver-memory"
 import mock from "@koishijs/plugin-mock"
@@ -47,7 +47,7 @@ describe("koishi-plugin-says", () => {
     await client1.shouldReply("says -g -A", "[#1]「114514」\n    —— 123")
     await client1.shouldReply("says -s 99", "名言 #99 不存在。")
 
-    await client1.shouldReply("says 1919810", "投稿失败，因为相同的名言已存在。")
+    await client1.shouldReply("says 1919810", "投稿失败，因为相同的名言已存在：#2")
   })
 
   it("local records", async () => {
@@ -56,7 +56,7 @@ describe("koishi-plugin-says", () => {
     await client2.shouldReply("says", "当前没有任何名言。")
 
     await client2.shouldReply("says -l 114514", "成功投稿 456 的名言 #2。")
-    await client2.shouldReply("says -l 114514", "投稿失败，因为相同的名言已存在。")
+    await client2.shouldReply("says -l 114514", "投稿失败，因为相同的名言已存在：#2")
   })
 
   it("deletion", async () => {
@@ -86,6 +86,8 @@ describe("koishi-plugin-says", () => {
     await client1.shouldReply("says -e 1 -g -A", "名言 #1 的可见性已更改。")
     await client2.shouldReply("says", "[#1]「114514」\n    —— 123")
 
+    await client1.shouldReply("says -e 1", "您没有指定要修改的属性或内容。")
+
     await client2.shouldReply("says -e 99 -l", "名言 #99 不存在。")
   })
 
@@ -103,7 +105,7 @@ describe("koishi-plugin-says", () => {
       "says -e 1 1919810",
       "内容改动过大，编辑失败；请考虑重新投稿一条名言。"
     )
-    await client1.shouldReply("says -e 1 114513", "投稿失败，因为相同的名言已存在。")
+    await client1.shouldReply("says -e 1 114513", "投稿失败，因为相同的名言已存在：#2")
     await client1.shouldReply(
       "says -e 1 114515",
       "成功编辑名言 #1；该名言已被编辑过 1 次，剩余 2 次编辑机会。"
@@ -184,5 +186,42 @@ describe("koishi-plugin-says", () => {
     await client3.shouldReply("says -s 1 -a", "选项冲突，请检查。")
     await client3.shouldReply("says -s 1 -d 2", "选项冲突，请检查。")
     await client3.shouldReply("says -l 114514", "当前不在群组环境中。")
+  })
+
+  it("content transformer", async () => {
+    const disposeTransformer = app.on("says/content", (session, data) => {
+      data.elements = h.transform(data.elements, {
+        at: a => `@${a.type || a.name}`,
+      })
+    })
+    try {
+      await client1.shouldReply('says -a <at type="all"/> 愺', "成功投稿匿名名言 #1。")
+      await client1.shouldReply("says -s 1", "[#1]「@all 愺」")
+
+      await client2.shouldReply(
+        'says -a <at name="Alice"/> 114514',
+        "成功投稿匿名名言 #2。"
+      )
+      await client2.shouldReply("says -s 2", "[#2]「@Alice 114514」")
+      await client2.shouldReply(
+        'says -e 2 <at name="Alis"/> 114514',
+        "成功编辑名言 #2；该名言已被编辑过 1 次，剩余 2 次编辑机会。"
+      )
+      await client2.shouldReply("says -s 2", "[#2]「@Alis 114514」")
+    } finally {
+      disposeTransformer()
+    }
+  })
+
+  it("creation blocker", async () => {
+    const disposeTransformer = app.on("says/create", (session, data) => {
+      if (session.userId === "456") return "nope"
+    })
+    try {
+      await client1.shouldReply('says 愺', "成功投稿 123 的名言 #1。")
+      await client2.shouldReply('says 愺', "nope")
+    } finally {
+      disposeTransformer()
+    }
   })
 })

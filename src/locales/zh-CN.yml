@@ -32,7 +32,7 @@ commands:
       created-anonymous: "成功投稿匿名名言 #{id}。"
       disallowed-element: "不支持的内容。"
       too-long: "内容过长。"
-      duplicate-content: "投稿失败，因为相同的名言已存在。"
+      duplicate-content: "投稿失败，因为相同的名言已存在：#{match.id}"
 
       show: "[#{id}]「{content}」\n    —— {author}"
       show-anonymous: "[#{id}]「{content}」"
@@ -47,7 +47,8 @@ commands:
 
       edited-visibility: "名言 #{id} 的可见性已更改。"
       disallowed-edit: "您不是这条名言的作者或投稿者，无权修改。"
-      confirm-anonymize: "确定将名言 #{id} 设为匿名吗？您无权撤销此操作。"
+      nothing-to-edit: "您没有指定要修改的属性或内容。"
+      #confirm-anonymize: "确定将名言 #{id} 设为匿名吗？您无权撤销此操作。"
 
       edited: "成功编辑名言 #{id}；该名言已被编辑过 {editCount} 次，剩余 {editChances - editCount} 次编辑机会。"
       edit-chances-exhausted: "名言 #{id} 的编辑次数已用尽，无法再次编辑。"

@@ -20,16 +20,16 @@ export interface Config {
 
 export const Config: Schema<Config> = Schema.object({
   allowElements: Schema.computed(
-    Schema.array(String).role("table").default(["face", "img", "audio"])
+    Schema.array(String).role("table").default(["face", "img"])
   )
-    .default(["face", "img", "audio"])
+    .default(["face", "img"])
     .description("允许写入记录的消息元素。"),
   lengthLimit: Schema.computed(
     Schema.number().min(80).max(99999).step(1).default(4000)
-  ).description("最大允许的内容长度。"),
+  ).default(4000).description("最大允许的内容长度。"),
   editChances: Schema.computed(
     Schema.number().min(0).max(10).step(1).default(3)
-  ).description("每条名言的内容编辑次数限制。"),
+  ).default(3).description("每条名言的内容编辑次数限制。"),
   minSimilarity: Schema.computed(
     Schema.percent().role("slider").default(0.75)
   ).description("编辑名言内容时最少需要保持的相似度。"),

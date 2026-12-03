@@ -193,8 +193,10 @@ export function apply(ctx: Context, config: Config) {
 
         // 转存附件
         if (ctx.assets) {
-          content = await ctx.assets.transform(content)
-          elements = parse(content)
+          // 由于历史遗留，assets.transform 的签名只允许 string 参数，实际上传入 Element[] 可得 Element[]
+          // 这里使用 Element[] 而非字符串参数，以规避标签前后换行符剔除的问题
+          elements = await ctx.assets.transform(elements as any) as any
+          content = elements.join("")
         }
       }
 

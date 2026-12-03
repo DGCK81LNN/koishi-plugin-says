@@ -1,7 +1,7 @@
 {
   "name": "@dgck81lnn/koishi-plugin-says",
   "description": "Yet another driftbottle-like plugin but it's called Says somehow",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "files": [

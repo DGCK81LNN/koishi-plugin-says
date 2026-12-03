@@ -12,6 +12,7 @@ import {
   union,
 } from "koishi"
 import type {} from "@koishijs/assets"
+import { parse } from "@dgck81lnn/satori-element-input"
 import { distance } from "fastest-levenshtein"
 import zhCN from "./locales/zh-CN.yml"
 
@@ -160,7 +161,7 @@ export function apply(ctx: Context, config: Config) {
       // 工具函数
       const parseContent = (data: Partial<SaysRecord> & { content: string }) => ({
         ...data,
-        content: h.parse(data.content),
+        content: parse(data.content),
       })
       const formatRecord = (data: SaysRecord) =>
         session.i18n(data.anonymous ? ".show-anonymous" : ".show", parseContent(data))
@@ -193,7 +194,7 @@ export function apply(ctx: Context, config: Config) {
         // 转存附件
         if (ctx.assets) {
           content = await ctx.assets.transform(content)
-          elements = h.parse(content)
+          elements = parse(content)
         }
       }
 
